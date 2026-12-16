@@ -91,7 +91,7 @@ SELECT * FROM deliveries
     WHERE amount > 500;
 
 SELECT * FROM deliveries
-    WHERE delivery_date BETWEEN '2026-09-04' AND '2026-09-28';
+    WHERE status = 'delivered' AND delivery_date BETWEEN '2026-09-04' AND '2026-09-28';
 
 SELECT * FROM deliveries
     WHERE courier_id = 4;
@@ -100,10 +100,37 @@ SELECT * FROM deliveries
     WHERE description LIKE '%Colis%';
 
 SELECT * FROM deliveries
-    WHERE amount = 230;
+    ORDER BY amount DESC;
+
+SELECT * FROM deliveries
+    ORDER BY delivery_date DESC;
 
 SELECT * FROM deliveries
     ORDER BY amount DESC LIMIT 5;
 
 SELECT * FROM deliveries
     ORDER BY id DESC LIMIT 10;
+
+SELECT SUM(amount) FROM deliveries;
+
+SELECT SUM(amount) FROM deliveries
+    WHERE status = 'delivered';
+
+SELECT SUM(amount) FROM deliveries
+    WHERE status = 'pending';
+
+SELECT COUNT(*) FROM deliveries;
+
+SELECT AVG(amount) FROM deliveries;
+
+SELECT * FROM deliveries
+    ORDER BY amount DESC LIMIT 1;
+
+SELECT * FROM deliveries
+    ORDER BY amount ASC LIMIT 1;
+
+SELECT SUM(amount) FROM deliveries
+    WHERE status ='delivered' AND MONTH(delivery_date) = '09';
+
+SELECT COUNT(*) FROM deliveries
+    WHERE status = 'delivered' AND MONTH(delivery_date) = '10';
